@@ -140,6 +140,7 @@ jobs:
               echo "### Configuration notice"
               echo
               echo "The update changed files under \`config/\` (for example through automatic source disabling)."
+              echo
               echo "The workflow intentionally did not commit those changes. Use Docker, CLI, or the GUI when this state must persist."
             } >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -233,6 +234,8 @@ jobs:
         with:
           name: playlist-release-assets-${{ needs.generate.outputs.release_tag }}
           path: release-assets
+          run-id: ${{ github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish playlist release
         env:
